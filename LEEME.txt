@@ -1,0 +1,10 @@
+JAMALL - Academia del Saber
+
+Este paquete conserva el HTML exportado de JSFiddle y agrega un manifiesto y caché PWA para facilitar su instalación como aplicación web en Android.
+
+IMPORTANTE:
+- Todavía no es un APK.
+- Para instalar como PWA debe publicarse en un sitio HTTPS y abrirse con Chrome en la tablet.
+- El reconocimiento de voz depende del soporte de Chrome/Android y del permiso del micrófono; debe probarse en la tablet.
+- El progreso y los logros se guardan en el almacenamiento local del navegador (localStorage). No borres los datos del sitio si quieres conservarlos.
+- No incluye recordatorios ni notificaciones automáticas.

@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6558e8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>JAMALL - Interactive learning platform</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #f1f5ff;
+  color: #26345c;
+}
+
+.app {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.logo, .profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  background: #6558e8;
+  padding: 12px;
+  border-radius: 17px;
+  font-size: 27px;
+}
+
+.logo h1 {
+  font-size: 25px;
+  font-weight: 900;
+  color: #5145d8;
+}
+
+.logo p {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.profile {
+  background: white;
+  padding: 12px 18px;
+  border-radius: 30px;
+  font-weight: 900;
+  box-shadow: 0 5px 15px #dce2f5;
+}
+
+.welcome {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #6258e9, #9082ff);
+  border-radius: 28px;
+  padding: 35px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 240px;
+  box-shadow: 0 12px 25px #bfc1f2;
+}
+
+.welcome-text {
+  z-index: 2;
+}
+
+.tag {
+  background: #ffffff35;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.welcome h2 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin-top: 20px;
+  font-weight: 900;
+}
+
+.welcome p {
+  margin: 8px 0 20px;
+}
+
+.welcome button {
+  background: #ffcb45;
+  color: #493a83;
+  border: none;
+  padding: 13px 24px;
+  border-radius: 15px;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.welcome-image {
+  font-size: 105px;
+  z-index: 2;
+  margin-right: 35px;
+}
+
+.decoration {
+  position: absolute;
+  opacity: .3;
+  font-size: 55px;
+}
+
+.star {
+  top: 15px;
+  right: 25px;
+}
+
+.book {
+  bottom: 10px;
+  right: 45%;
+}
+
+.progress {
+  background: white;
+  padding: 22px;
+  margin-top: 24px;
+  border-radius: 22px;
+  box-shadow: 0 5px 18px #dce2f5;
+}
+
+.progress h3 {
+  font-size: 20px;
+}
+
+.progress p {
+  color: #8290aa;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.progress-bar {
+  height: 13px;
+  background: #edf0fa;
+  border-radius: 20px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+#progressFill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ffb943, #ff7b65);
+  border-radius: 20px;
+  transition: width .4s;
+}
+
+.subjects {
+  margin-top: 32px;
+}
+
+.subjects h2, .achievements h2 {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.subjects > p {
+  color: #8994aa;
+  margin: 5px 0 20px;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.subject {
+  border: none;
+  border-radius: 22px;
+  min-height: 150px;
+  padding: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.subject:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 9px 20px #cbd2e9;
+}
+
+.subject span {
+  font-size: 34px;
+}
+
+.subject strong {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.subject small {
+  font-size: 12px;
+  opacity: .75;
+}
+
+.math {
+  background: #ffedc9;
+  color: #9a6213;
+}
+
+.spanish {
+  background: #dcecff;
+  color: #2863a5;
+}
+
+.english {
+  background: #d9f5e7;
+  color: #25845c;
+}
+
+.reading {
+  background: #f3defe;
+  color: #8645ad;
+}
+
+.achievements {
+  background: white;
+  border-radius: 22px;
+  padding: 23px;
+  margin-top: 28px;
+}
+
+.trophies {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 22px;
+}
+
+.trophies div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 34px;
+}
+
+.trophies small {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 10px;
+  color: #8994aa;
+  font-weight: 900;
+}
+
+footer small {
+  font-weight: 600;
+}
+
+@media (max-width: 550px) {
+  .app {
+    padding: 14px;
+  }
+
+  .welcome {
+    padding: 24px;
+  }
+
+  .welcome-image {
+    font-size: 65px;
+    margin-right: 0;
+  }
+
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .logo h1 {
+    font-size: 20px;
+  }
+}
+
+/* =================================
+   JAMALL - NUEVO DISEÑO DE EJERCICIOS
+================================= */
+
+.game-area {
+  background: linear-gradient(145deg, #ffffff, #eef5ff);
+  border: 3px solid #dce8ff;
+  border-radius: 25px;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 650px;
+  box-shadow: 0 10px 25px rgba(45, 75, 140, 0.12);
+  text-align: center;
+  animation: aparecer 0.45s ease;
+}
+
+#gameTitle {
+  color: #344b91;
+  font-size: 27px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+#questionText {
+  background: #ffffff;
+  border: 2px solid #e2eaff;
+  border-radius: 18px;
+  padding: 22px 15px;
+  color: #26365f;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(40, 70, 130, 0.07);
+}
+
+#gameArea button {
+  background: linear-gradient(135deg, #5478ed, #7858d9);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 14px 22px;
+  margin: 8px 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #344ca5;
+  transition: 0.2s;
+}
+
+#gameArea button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+#gameArea button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #344ca5;
+}
+
+#answerInput {
+  width: 85%;
+  max-width: 300px;
+  padding: 15px;
+  border: 2px solid #b9caff;
+  border-radius: 14px;
+  font-size: 20px;
+  text-align: center;
+  outline: none;
+  margin: 12px;
+}
+
+#answerInput:focus {
+  border-color: #5478ed;
+  box-shadow: 0 0 0 4px #5478ed22;
+}
+
+#feedback {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+#backButton {
+  background: linear-gradient(135deg, #ff9d55, #f07854) !important;
+  box-shadow: 0 5px 0 #c85d3c !important;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 500px) {
+  .game-area {
+    padding: 16px;
+    margin: 10px;
+  }
+
+  #gameTitle {
+    font-size: 23px;
+  }
+
+  #questionText {
+    font-size: 19px;
+  }
+}
+
+/* OPCIONES DE RESPUESTA */
+
+#gameArea button:not(#checkButton):not(#nextButton):not(#backButton) {
+  min-width: 135px;
+  min-height: 58px;
+  padding: 15px 20px;
+  margin: 9px;
+  border: 2px solid #dce5ff;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff, #edf2ff);
+  color: #344b91;
+  font-size: 19px;
+  font-weight: 800;
+  box-shadow: 0 5px 0 #cbd8f5;
+  transition: all 0.2s ease;
+}
+
+#gameArea button:not(#checkButton):not(#nextButton):not(#backButton):hover {
+  background: linear-gradient(135deg, #dce8ff, #eee5ff);
+  border-color: #8ca8f5;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 0 #cbd8f5;
+}
+
+#gameArea button:not(#checkButton):not(#nextButton):not(#backButton):active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #cbd8f5;
+}
+
+/* =================================
+   TARJETAS DE MATERIAS - JAMALL
+================================= */
+
+.subject {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 180px;
+  min-height: 135px;
+  margin: 10px;
+  padding: 20px;
+  border: 2px solid #e0e9ff;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #ffffff, #edf3ff);
+  color: #344b91;
+  font-size: 19px;
+  font-weight: 800;
+  box-shadow: 0 7px 0 #d4def5;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.subject:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 0 #d4def5;
+  border-color: #8da9f5;
+}
+
+.subject:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #d4def5;
+}
+
+.subject:nth-child(1) {
+  background: linear-gradient(145deg, #fff4d9, #ffe5a6);
+  color: #9a6710;
+}
+
+.subject:nth-child(2) {
+  background: linear-gradient(145deg, #ffe8ef, #ffd1df);
+  color: #b43e68;
+}
+
+.subject:nth-child(3) {
+  background: linear-gradient(145deg, #e2f8ed, #c2eed8);
+  color: #267b55;
+}
+
+.subject:nth-child(4) {
+  background: linear-gradient(145deg, #eee8ff, #dcd0ff);
+  color: #6546a8;
+}
+
+@media (max-width: 500px) {
+  .subject {
+    min-width: 135px;
+    min-height: 115px;
+    font-size: 16px;
+    margin: 6px;
+  }
+}
+
+/* =================================
+   PUNTOS Y NIVELES - JAMALL
+================================= */
+
+#points {
+  display: inline-block;
+  background: linear-gradient(135deg, #fff0b8, #ffda69);
+  color: #805400;
+  padding: 12px 20px;
+  border-radius: 18px;
+  font-size: 23px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #e9bd4d;
+  margin: 8px;
+}
+
+#level {
+  display: inline-block;
+  background: linear-gradient(135deg, #dce8ff, #b9ceff);
+  color: #344b91;
+  padding: 10px 18px;
+  border-radius: 16px;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 8px;
+}
+
+#progressText {
+  color: #40558e;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 10px;
+}
+
+#progressFill {
+  background: linear-gradient(90deg, #54c98b, #40b8e8);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+#progressFill {
+  box-shadow: 0 2px 8px #54c98b55;
+}
+/* =================================
+   BIENVENIDA - JAMALL
+================================= */
+
+header {
+  background: linear-gradient(135deg, #496ee8, #7956d9);
+  color: white;
+  padding: 25px 15px;
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 7px 18px #5369bd35;
+}
+
+header h1 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #eef1ff;
+  font-weight: 600;
+}
+
+#welcome {
+  background: linear-gradient(145deg, #ffffff, #edf3ff);
+  border: 2px solid #e0e9ff;
+  border-radius: 28px;
+  padding: 30px 18px;
+  margin: 25px auto;
+  max-width: 650px;
+  box-shadow: 0 10px 25px #496ee81c;
+  text-align: center;
+}
+
+#welcome h2 {
+  color: #344b91;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+#startButton {
+  background: linear-gradient(135deg, #ffb84d, #ff8755);
+  color: white;
+  border: none;
+  border-radius: 18px;
+  padding: 17px 35px;
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 6px 0 #d86d3d;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#startButton:hover {
+  transform: translateY(-4px);
+}
+/* =================================
+   IDENTIDAD VISUAL JAMALL
+================================= */
+
+body {
+  background:
+    radial-gradient(circle at 10% 10%, #fff0c9 0, transparent 25%),
+    radial-gradient(circle at 90% 30%, #e4eaff 0, transparent 25%),
+    linear-gradient(145deg, #f5f8ff, #edf2ff);
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  color: #34436e;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 4px solid #ffc75e;
+  outline-offset: 4px;
+}
+
+input, textarea {
+  font-family: inherit;
+}
+
+section {
+  transition: opacity 0.3s ease;
+}
+
+footer {
+  background: linear-gradient(135deg, #496ee8, #7956d9);
+  color: white;
+  padding: 18px;
+  border-radius: 25px 25px 0 0;
+  margin-top: 30px;
+  text-align: center;
+}
+
+@media (max-width: 500px) {
+  body {
+    padding: 8px;
+  }
+
+  header {
+    padding: 20px 12px;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+}
+/* =================================
+   CALENDARIO SEMANAL JAMALL
+================================= */
+
+.calendar-section {
+  background: linear-gradient(145deg, #ffffff, #edf3ff);
+  border: 2px solid #dce7ff;
+  border-radius: 25px;
+  padding: 22px;
+  margin: 25px auto;
+  max-width: 700px;
+  box-shadow: 0 8px 22px #496ee81c;
+  text-align: center;
+}
+
+.calendar-section h2 {
+  color: #405fbd;
+  font-size: 26px;
+  font-weight: 900;
+}
+
+#currentDate {
+  color: #344b91;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#currentTime {
+  display: inline-block;
+  background: #e4edff;
+  color: #405fbd;
+  padding: 10px 18px;
+  border-radius: 15px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.calendar-day {
+  background: linear-gradient(145deg, #e7f0ff, #d5e4ff);
+  border: 2px solid #c8d9ff;
+  border-radius: 17px;
+  padding: 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #344b91;
+  transition: 0.2s;
+}
+
+.calendar-day strong {
+  font-size: 16px;
+}
+
+.calendar-day span {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.calendar-day.today {
+  background: linear-gradient(145deg, #d9f9e8, #b9efd1);
+  border: 3px solid #54c98b;
+  color: #206c49;
+  transform: scale(1.03);
+}
+
+.calendar-day.rest {
+  background: #f0f0f5;
+  border-color: #e0e0e8;
+  color: #77788a;
+}
+
+@media (max-width: 450px) {
+  .calendar-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* =====================================
+   JAMALL - ADAPTACIÓN PARA TABLET ANDROID
+   ===================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  touch-action: manipulation;
+}
+
+button {
+  min-height: 46px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 28px);
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.subject {
+  min-height: 125px;
+  padding: 18px;
+  font-size: 16px;
+}
+
+#gameArea {
+  width: 100%;
+  max-width: 850px;
+  margin: 20px auto;
+}
+
+#answerInput {
+  width: 100%;
+  min-height: 52px;
+  font-size: 18px;
+}
+
+#checkButton,
+#nextButton,
+#backButton {
+  min-height: 50px;
+  padding: 12px 22px;
+  font-size: 16px;
+}
+
+#calendarSection {
+  width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 12px;
+  }
+
+  .welcome {
+    padding: 22px;
+    min-height: 200px;
+  }
+
+  .welcome-image {
+    font-size: 65px;
+    margin-right: 0;
+  }
+
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subject {
+    min-height: 90px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .app {
+    padding: 24px;
+  }
+
+  .subject-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  button {
+    min-height: 50px;
+  }
+}
+  </style>
+
+  
+</head>
+<body>
+  <div class="app">
+
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <h1>JAMALL</h1>
+        <p>ACADEMIA DEL SABER</p>
+      </div>
+    </div>
+    <div class="profile">
+      <span>⭐</span>
+      <span id="points">0 puntos</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <div class="welcome-text">
+        <span class="tag">🚀 ¡HOLA, CAMPEÓN!</span>
+        <h2>¡Hola, Jamall!</h2>
+        <p>¿Estás listo para aprender y divertirte?</p>
+        <button id="startButton">¡Comenzar! 🎮</button>
+      </div>
+      <div class="welcome-image">🧑‍🎓</div>
+      <div class="decoration star">⭐</div>
+      <div class="decoration book">📚</div>
+    </section>
+
+    <section class="progress">
+      <div>
+        <h3>🏆 Tu progreso</h3>
+        <p>Nivel <span id="level">1</span></p>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill"></div>
+      </div>
+      <p id="progressText">0 de 100 puntos para el siguiente nivel</p>
+    </section>
+
+    <section class="subjects">
+      <h2>📚 ¡Elige tu materia!</h2>
+      <p>Hoy es un buen día para aprender algo nuevo.</p>
+
+      <div class="subject-grid">
+        <button class="subject math" data-subject="Matemáticas">
+          <span>🔢</span>
+          <strong>Matemáticas</strong>
+          <small>Números y desafíos</small>
+        </button>
+
+        <button class="subject spanish" data-subject="Español">
+          <span>📖</span>
+          <strong>Español</strong>
+          <small>Palabras y lectura</small>
+        </button>
+
+        <button class="subject english" data-subject="Inglés">
+          <span>🌎</span>
+          <strong>Inglés</strong>
+          <small>Learn English!</small>
+        </button>
+
+        <button class="subject reading" data-subject="Lectura">
+          <span>🎤</span>
+          <strong>Lectura en voz alta</strong>
+          <small>¡Lee y demuestra lo que sabes!</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="achievements">
+      <h2>🏅 Mis recompensas</h2>
+      <div class="trophies">
+        <div>🥉<small>Principiante</small></div>
+        <div>⭐<small>Estrella</small></div>
+        <div>🏆<small>Campeón</small></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>💙 JAMALL – ACADEMIA DEL SABER</p>
+    <small>¡Aprender es una aventura!</small>
+  </footer>
+
+</div>
+<section id="gameArea" class="game-area" style="display: none;">
+  <h2 id="gameTitle">📚 Matemáticas</h2>
+
+  <p id="questionText"></p>
+
+  <input
+    type="number"
+    id="answerInput"
+    placeholder="Escribe tu respuesta"
+  >
+
+  <button id="checkButton">Comprobar</button>
+
+  <p id="feedback"></p>
+
+  <button id="nextButton" style="display: none;">
+    Siguiente ejercicio ➜
+  </button>
+
+  <button id="backButton">Volver a las materias</button>
+</section>
+<!-- CALENDARIO SEMANAL JAMALL -->
+<section id="calendarSection" class="calendar-section">
+  <h2>📅 Mi calendario</h2>
+  <p id="currentDate"></p>
+  <p id="currentTime"></p>
+
+  <div class="calendar-grid">
+    <div class="calendar-day" data-day="1">
+      <strong>Lunes</strong>
+      <span>📚 Estudio</span>
+    </div>
+    <div class="calendar-day" data-day="2">
+      <strong>Martes</strong>
+      <span>📚 Estudio</span>
+    </div>
+    <div class="calendar-day" data-day="3">
+      <strong>Miércoles</strong>
+      <span>📚 Estudio</span>
+    </div>
+    <div class="calendar-day" data-day="4">
+      <strong>Jueves</strong>
+      <span>📚 Estudio</span>
+    </div>
+    <div class="calendar-day" data-day="5">
+      <strong>Viernes</strong>
+      <span>✏️ Ejercicios</span>
+    </div>
+    <div class="calendar-day rest" data-day="6">
+      <strong>Sábado</strong>
+      <span>🌟 Descanso</span>
+    </div>
+    <div class="calendar-day rest" data-day="0">
+      <strong>Domingo</strong>
+      <span>🌟 Descanso</span>
+    </div>
+  </div>
+</section>
+
+  <script>
+    // ======================================
+// JAMALL - ACADEMIA DEL SABER
+// PARTE 1: INICIO Y GUARDADO
+// ======================================
+
+let datosJAMALL = {};
+
+try {
+  datosJAMALL = JSON.parse(localStorage.getItem("jamall_progreso") || "{}");
+} catch (error) {
+  datosJAMALL = {};
+}
+
+let puntos = Number(datosJAMALL.puntos) || 0;
+let nivel = Number(datosJAMALL.nivel) || 1;
+let progreso = 0;
+let respuestaCorrecta = 0;
+let materiaActual = "";
+let temaActual = "";
+
+let reconocimiento = null;
+let grabando = false;
+let detenerLectura = false;
+let textoReconocido = "";
+let preguntaRespondida = false;
+
+function guardarProgresoJAMALL() {
+  datosJAMALL.puntos = puntos;
+  datosJAMALL.nivel = nivel;
+  localStorage.setItem("jamall_progreso", JSON.stringify(datosJAMALL));
+}
+
+const puntosTexto = document.getElementById("points");
+const nivelTexto = document.getElementById("level");
+const barra = document.getElementById("progressFill");
+const progresoTexto = document.getElementById("progressText");
+
+const gameArea = document.getElementById("gameArea");
+const questionText = document.getElementById("questionText");
+const answerInput = document.getElementById("answerInput");
+const feedback = document.getElementById("feedback");
+const nextButton = document.getElementById("nextButton");
+const checkButton = document.getElementById("checkButton");
+const gameTitle = document.getElementById("gameTitle");
+const backButton = document.getElementById("backButton");
+
+function hablar(mensaje, idioma = "es-ES") {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const voz = new SpeechSynthesisUtterance(mensaje);
+    voz.lang = idioma;
+    voz.rate = 0.9;
+    window.speechSynthesis.speak(voz);
+  }
+}
+
+function actualizarProgreso() {
+  nivel = Math.floor(puntos / 100) + 1;
+  progreso = puntos % 100;
+
+  if (puntosTexto) puntosTexto.textContent = puntos + " puntos";
+  if (nivelTexto) nivelTexto.textContent = nivel;
+  if (barra) barra.style.width = progreso + "%";
+
+  if (progresoTexto) {
+    progresoTexto.textContent = progreso + " de 100 puntos para el siguiente nivel";
+  }
+
+  guardarProgresoJAMALL();
+}
+
+function ganarPuntos() {
+  puntos += 10;
+  actualizarProgreso();
+  feedback.textContent = "¡Correcto! +10 puntos ⭐";
+  hablar("Muy bien Jamall enséñale a Cristian que tú puedes.");
+}
+
+function respuestaIncorrecta() {
+  feedback.textContent = "Inténtalo otra vez.";
+  hablar("Nombe Jamall, Te gusta que Cristian te regañe.");
+}
+
+function numero(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function mezclar(lista) {
+  return [...lista].sort(() => Math.random() - 0.5);
+}
+
+function prepararPantalla(titulo) {
+  detenerReconocimiento();
+
+  materiaActual = titulo;
+  temaActual = "";
+  preguntaRespondida = false;
+
+  gameArea.style.display = "block";
+  gameTitle.textContent = titulo;
+  feedback.textContent = "";
+  nextButton.style.display = "none";
+  answerInput.value = "";
+
+  ["opcionesEspanol", "opcionesIngles", "lecturaPanel"].forEach(id => {
+    const elemento = document.getElementById(id);
+    if (elemento) elemento.remove();
+  });
+}
+// ======================================
+// MATEMÁTICAS - 4.º GRADO
+// ======================================
+
+function abrirMatematicas() {
+  prepararPantalla("🔢 Matemáticas - 4.º grado");
+  answerInput.style.display = "block";
+  checkButton.style.display = "inline-block";
+  generarEjercicio();
+  hablar("¡Vamos a aprender matemáticas, Jamall!");
+}
+
+function generarEjercicio() {
+  preguntaRespondida = false;
+
+  let dificultad = Math.min(nivel, 5);
+  let tipo = numero(1, 5);
+  let a, b, c, minimo, maximo;
+  let pregunta;
+
+  if (tipo === 1) {
+    minimo = dificultad === 1 ? 100 : 1000;
+    maximo = dificultad < 3 ? 9999 : 99999;
+    a = numero(minimo, maximo);
+    b = numero(minimo, maximo);
+    respuestaCorrecta = a + b;
+    pregunta = `¿Cuánto es ${a} + ${b}?`;
+    temaActual = "Sumas";
+  } else if (tipo === 2) {
+    a = numero(2000, dificultad >= 4 ? 99999 : 9999);
+    b = numero(1000, a);
+    respuestaCorrecta = a - b;
+    pregunta = `¿Cuánto es ${a} - ${b}?`;
+    temaActual = "Restas";
+  } else if (tipo === 3) {
+    a = numero(12, 20 + dificultad * 15);
+    b = numero(2, dificultad + 4);
+    respuestaCorrecta = a * b;
+    pregunta = `¿Cuánto es ${a} × ${b}?`;
+    temaActual = "Multiplicaciones";
+  } else if (tipo === 4) {
+    b = numero(2, dificultad + 4);
+    respuestaCorrecta = numero(12, 30 + dificultad * 10);
+    a = respuestaCorrecta * b;
+    pregunta = `¿Cuánto es ${a} ÷ ${b}?`;
+    temaActual = "Divisiones";
+  } else {
+    a = numero(100, 500 + dificultad * 100);
+    b = numero(2, dificultad + 4);
+    c = numero(5, 10 + dificultad * 5);
+    respuestaCorrecta = a + b * c;
+    pregunta = `Resuelve: ${a} + (${b} × ${c})`;
+    temaActual = "Operaciones combinadas";
+  }
+
+  questionText.textContent = pregunta;
+  answerInput.value = "";
+  feedback.textContent = "";
+  answerInput.style.display = "block";
+  checkButton.style.display = "inline-block";
+  checkButton.disabled = false;
+  nextButton.style.display = "none";
+  answerInput.focus();
+}
+
+// ======================================
+// ESPAÑOL - 4.º GRADO
+// ======================================
+
+function abrirEspanol() {
+  prepararPantalla("📝 Español - 4.º grado");
+  answerInput.style.display = "none";
+  checkButton.style.display = "none";
+  generarEjercicioEspanol();
+  hablar("¡Vamos a aprender español, Jamall!");
+}
+
+function generarEjercicioEspanol() {
+  preguntaRespondida = false;
+
+  const tipos = [
+    generarAgudas,
+    generarSustantivos,
+    generarVerbos,
+    generarSinonimos,
+    generarAntonimos,
+    generarEsdrujulas,
+    generarAdjetivos
+  ];
+
+  const ejercicio = tipos[numero(0, tipos.length - 1)]();
+
+  questionText.textContent = ejercicio.pregunta;
+  temaActual = ejercicio.tema;
+  feedback.textContent = "";
+  nextButton.style.display = "none";
+
+  let contenedor = document.getElementById("opcionesEspanol");
+
+  if (!contenedor) {
+    contenedor = document.createElement("div");
+    contenedor.id = "opcionesEspanol";
+    questionText.after(contenedor);
+  }
+
+  contenedor.innerHTML = "";
+
+  mezclar(ejercicio.opciones).forEach(opcion => {
+    const boton = document.createElement("button");
+    boton.textContent = opcion;
+    boton.style.margin = "6px";
+    boton.style.padding = "12px";
+    boton.style.borderRadius = "12px";
+
+    boton.addEventListener("click", () => {
+      if (preguntaRespondida) return;
+
+      if (opcion === ejercicio.respuesta) {
+        preguntaRespondida = true;
+        registrarResultado("Español", true, temaActual);
+        ganarPuntos();
+
+        contenedor.querySelectorAll("button").forEach(b => b.disabled = true);
+        nextButton.style.display = "inline-block";
+      } else {
+        registrarResultado("Español", false, temaActual);
+        respuestaIncorrecta();
+      }
+    });
+
+    contenedor.appendChild(boton);
+  });
+}
+
+function generarAgudas() {
+  const grupos = [
+    ["canción", "árbol", "mesa"],
+    ["café", "lápiz", "camino"],
+    ["reloj", "pájaro", "ventana"],
+    ["sofá", "teléfono", "zapato"],
+    ["compás", "música", "libro"]
+  ];
+  const grupo = grupos[numero(0, grupos.length - 1)];
+
+  return {
+    pregunta: "¿Cuál de estas palabras es aguda?",
+    opciones: grupo,
+    respuesta: grupo[0],
+    tema: "Palabras agudas"
+  };
+}
+
+function generarSustantivos() {
+  const grupos = [
+    ["correr", "pelota", "bonito"],
+    ["saltar", "escuela", "rápido"],
+    ["feliz", "perro", "comer"],
+    ["azul", "cantar", "montaña"]
+  ];
+  const grupo = grupos[numero(0, grupos.length - 1)];
+
+  return {
+    pregunta: "¿Cuál de estas palabras es un sustantivo?",
+    opciones: grupo,
+    respuesta: grupo[1],
+    tema: "Sustantivos"
+  };
+}
+// ======================================
+// ESPAÑOL - CONTINUACIÓN
+// ======================================
+
+function generarVerbos() {
+  const grupos = [
+    ["saltar", "casa", "azul"],
+    ["mesa", "correr", "bonito"],
+    ["feliz", "escribir", "perro"],
+    ["jugar", "ventana", "grande"]
+  ];
+  const grupo = grupos[numero(0, grupos.length - 1)];
+
+  return {
+    pregunta: "¿Cuál de estas palabras es un verbo?",
+    opciones: grupo,
+    respuesta: grupo.find(p => ["saltar", "correr", "escribir", "jugar"].includes(p)),
+    tema: "Verbos"
+  };
+}
+
+function generarSinonimos() {
+  const grupos = [
+    ["Feliz", "Contento", "Triste"],
+    ["Rápido", "Veloz", "Lento"],
+    ["Bonito", "Hermoso", "Feo"],
+    ["Grande", "Enorme", "Pequeño"]
+  ];
+  const grupo = grupos[numero(0, grupos.length - 1)];
+
+  return {
+    pregunta: `¿Cuál es el sinónimo de ${grupo[0].toLowerCase()}?`,
+    opciones: grupo,
+    respuesta: grupo[1],
+    tema: "Sinónimos"
+  };
+}
+
+function generarAntonimos() {
+  const grupos = [
+    ["Grande", "Pequeño", "Enorme"],
+    ["Alto", "Bajo", "Gigante"],
+    ["Caliente", "Frío", "Tibio"],
+    ["Rápido", "Lento", "Veloz"]
+  ];
+  const grupo = grupos[numero(0, grupos.length - 1)];
+
+  return {
+    pregunta: `¿Cuál es el antónimo de ${grupo[0].toLowerCase()}?`,
+    opciones: grupo,
+    respuesta: grupo[1],
+    tema: "Antónimos"
+  };
+}
+
+function generarEsdrujulas() {
+  const grupos = [
+    ["Teléfono", "Café", "Papel"],
+    ["Pájaro", "Reloj", "Camión"],
+    ["Música", "Sofá", "Doctor"],
+    ["Brújula", "Jardín", "Comedor"]
+  ];
+  const grupo = grupos[numero(0, grupos.length - 1)];
+
+  return {
+    pregunta: "¿Cuál de estas palabras es esdrújula?",
+    opciones: grupo,
+    respuesta: grupo[0],
+    tema: "Palabras esdrújulas"
+  };
+}
+
+function generarAdjetivos() {
+  const grupos = [
+    ["Hermoso", "Correr", "Mesa"],
+    ["Grande", "Saltar", "Perro"],
+    ["Pequeño", "Comer", "Escuela"],
+    ["Amable", "Jugar", "Ventana"]
+  ];
+  const grupo = grupos[numero(0, grupos.length - 1)];
+
+  return {
+    pregunta: "¿Cuál de estas palabras es un adjetivo?",
+    opciones: grupo,
+    respuesta: grupo[0],
+    tema: "Adjetivos"
+  };
+}
+// ======================================
+// INGLÉS - 4.º GRADO
+// ======================================
+
+function abrirIngles() {
+  prepararPantalla("🇬🇧 Inglés - 4.º grado");
+  answerInput.style.display = "none";
+  checkButton.style.display = "none";
+  generarEjercicioIngles();
+  hablar("Let's learn English, Jamall!", "en-US");
+}
+
+function generarEjercicioIngles() {
+  preguntaRespondida = false;
+
+  const ejercicios = [
+    { pregunta: "¿Qué significa APPLE?", opciones: ["Manzana", "Casa", "Perro"], respuesta: "Manzana" },
+    { pregunta: "¿Cómo se dice PERRO en inglés?", opciones: ["Cat", "Dog", "Bird"], respuesta: "Dog" },
+    { pregunta: "¿Qué significa BOOK?", opciones: ["Libro", "Lápiz", "Mesa"], respuesta: "Libro" },
+    { pregunta: "¿Cómo se dice AGUA en inglés?", opciones: ["Fire", "Water", "Milk"], respuesta: "Water" },
+    { pregunta: "¿Qué significa SCHOOL?", opciones: ["Escuela", "Hospital", "Parque"], respuesta: "Escuela" },
+    { pregunta: "¿Cómo se dice ROJO en inglés?", opciones: ["Blue", "Green", "Red"], respuesta: "Red" },
+    { pregunta: "¿Qué significa HAPPY?", opciones: ["Triste", "Feliz", "Enojado"], respuesta: "Feliz" },
+    { pregunta: "¿Cómo se dice GATO en inglés?", opciones: ["Cat", "Dog", "Fish"], respuesta: "Cat" },
+    { pregunta: "¿Qué significa HOUSE?", opciones: ["Casa", "Carro", "Árbol"], respuesta: "Casa" },
+    { pregunta: "¿Cómo se dice BUENOS DÍAS en inglés?", opciones: ["Good night", "Good morning", "Goodbye"], respuesta: "Good morning" },
+    { pregunta: "¿Qué significa FAMILY?", opciones: ["Familia", "Amigo", "Maestro"], respuesta: "Familia" },
+    { pregunta: "¿Cómo se dice AZUL en inglés?", opciones: ["Yellow", "Black", "Blue"], respuesta: "Blue" },
+    { pregunta: "¿Qué significa FRIEND?", opciones: ["Enemigo", "Amigo", "Hermano"], respuesta: "Amigo" },
+    { pregunta: "¿Cómo se dice GRACIAS en inglés?", opciones: ["Please", "Sorry", "Thank you"], respuesta: "Thank you" },
+    { pregunta: "¿Qué significa SUN?", opciones: ["Luna", "Sol", "Estrella"], respuesta: "Sol" },
+    { pregunta: "¿Qué significa WATER?", opciones: ["Agua", "Fuego", "Tierra"], respuesta: "Agua" },
+    { pregunta: "¿Cómo se dice LIBRO en inglés?", opciones: ["Book", "Pen", "Table"], respuesta: "Book" },
+    { pregunta: "¿Qué significa BIRD?", opciones: ["Pez", "Pájaro", "Gato"], respuesta: "Pájaro" },
+    { pregunta: "¿Cómo se dice VERDE en inglés?", opciones: ["Green", "Red", "White"], respuesta: "Green" },
+    { pregunta: "¿Qué significa TEACHER?", opciones: ["Doctor", "Maestro", "Estudiante"], respuesta: "Maestro" }
+  ];
+
+  const ejercicio = ejercicios[numero(0, ejercicios.length - 1)];
+  temaActual = "Vocabulario y traducciones";
+
+  questionText.textContent = ejercicio.pregunta;
+  feedback.textContent = "";
+  nextButton.style.display = "none";
+
+  let contenedor = document.getElementById("opcionesIngles");
+
+  if (!contenedor) {
+    contenedor = document.createElement("div");
+    contenedor.id = "opcionesIngles";
+    questionText.after(contenedor);
+  }
+
+  contenedor.innerHTML = "";
+
+  mezclar(ejercicio.opciones).forEach(opcion => {
+    const boton = document.createElement("button");
+    boton.textContent = opcion;
+    boton.style.margin = "6px";
+    boton.style.padding = "12px";
+    boton.style.borderRadius = "12px";
+
+    boton.addEventListener("click", () => {
+      if (preguntaRespondida) return;
+
+      if (opcion === ejercicio.respuesta) {
+        preguntaRespondida = true;
+        registrarResultado("Inglés", true, temaActual);
+        ganarPuntos();
+        contenedor.querySelectorAll("button").forEach(b => b.disabled = true);
+        nextButton.style.display = "inline-block";
+      } else {
+        registrarResultado("Inglés", false, temaActual);
+        respuestaIncorrecta();
+      }
+    });
+
+    contenedor.appendChild(boton);
+  });
+}
+// ======================================
+// LECTURA EN VOZ ALTA
+// ======================================
+
+function abrirLectura() {
+  prepararPantalla("📖 Lectura en voz alta");
+  answerInput.style.display = "none";
+  checkButton.style.display = "none";
+
+  questionText.textContent =
+    "Pega un cuento o párrafo para que Jamall lo lea en voz alta.";
+
+  const panel = document.createElement("div");
+  panel.id = "lecturaPanel";
+
+  panel.innerHTML = `
+    <textarea id="textoLectura"
+      placeholder="Escribe o pega aquí el cuento o párrafo..."
+      rows="7"
+      style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;margin:10px 0;font-size:16px;"></textarea>
+
+    <button id="comenzarLectura" style="padding:12px;border-radius:12px;margin:5px;">
+      🎤 Comenzar a leer
+    </button>
+
+    <button id="detenerLectura" style="padding:12px;border-radius:12px;margin:5px;">
+      ⏹ Terminé de leer
+    </button>
+
+    <p id="estadoLectura">Primero escribe o pega el texto.</p>
+    <p><strong>Lo que reconoció el micrófono:</strong></p>
+    <p id="transcripcionLectura" style="padding:10px;background:#f1f1f1;border-radius:10px;">
+      Aquí aparecerá lo que Jamall vaya leyendo.
+    </p>
+
+    <button id="repetirLectura" style="padding:12px;border-radius:12px;margin:5px;display:none;">
+      🔄 Volver a empezar
+    </button>
+  `;
+
+  questionText.after(panel);
+
+  document.getElementById("comenzarLectura").addEventListener("click", iniciarLectura);
+  document.getElementById("detenerLectura").addEventListener("click", finalizarLectura);
+  document.getElementById("repetirLectura").addEventListener("click", reiniciarLectura);
+
+  hablar("Vamos a practicar lectura, Jamall. Lee con calma y atención.");
+}
+
+function normalizarTexto(texto) {
+  return texto.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\w\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function iniciarLectura() {
+  const texto = document.getElementById("textoLectura").value.trim();
+  const estado = document.getElementById("estadoLectura");
+
+  if (!texto) {
+    estado.textContent = "Primero debes escribir o pegar un cuento.";
+    return;
+  }
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    estado.textContent = "Este navegador no admite reconocimiento de voz. Prueba con Google Chrome.";
+    return;
+  }
+
+  if (grabando) return;
+
+  textoReconocido = "";
+  detenerLectura = false;
+
+  document.getElementById("transcripcionLectura").textContent = "Escuchando...";
+  estado.textContent = "🎤 ¡Adelante, Jamall! Lee el texto en voz alta.";
+  document.getElementById("repetirLectura").style.display = "none";
+
+  reconocimiento = new SpeechRecognition();
+  reconocimiento.lang = "es-PA";
+  reconocimiento.continuous = true;
+  reconocimiento.interimResults = true;
+
+  reconocimiento.onstart = () => {
+    grabando = true;
+  };
+
+  reconocimiento.onresult = evento => {
+    let provisional = "";
+
+    for (let i = evento.resultIndex; i < evento.results.length; i++) {
+      const frase = evento.results[i][0].transcript;
+
+      if (evento.results[i].isFinal) {
+        textoReconocido += " " + frase;
+      } else {
+        provisional += frase;
+      }
+    }
+
+    document.getElementById("transcripcionLectura").textContent =
+      (textoReconocido + " " + provisional).trim();
+  };
+
+  reconocimiento.onerror = evento => {
+    grabando = false;
+
+    if (evento.error === "not-allowed" || evento.error === "service-not-allowed") {
+      estado.textContent = "No hay permiso para usar el micrófono. Revisa los permisos del navegador.";
+    } else if (evento.error === "no-speech") {
+      estado.textContent = "No se detectó voz. Comprueba el micrófono y vuelve a intentarlo.";
+    } else {
+      estado.textContent = "Hubo un problema con el micrófono. Inténtalo de nuevo.";
+    }
+  };
+
+  reconocimiento.onend = () => {
+    grabando = false;
+
+    if (detenerLectura) {
+      comprobarLectura();
+    } else if (textoReconocido.trim()) {
+      estado.textContent = "El reconocimiento se detuvo. Puedes continuar o terminar.";
+    }
+  };
+
+  try {
+    reconocimiento.start();
+  } catch (error) {
+    grabando = false;
+    estado.textContent = "No se pudo iniciar el micrófono. Espera un momento e inténtalo otra vez.";
+  }
+}
+// ======================================
+// COMPROBACIÓN DE LECTURA
+// ======================================
+
+function finalizarLectura() {
+  if (!grabando || !reconocimiento) {
+    document.getElementById("estadoLectura").textContent =
+      "Primero debes comenzar a leer.";
+    return;
+  }
+
+  detenerLectura = true;
+  document.getElementById("estadoLectura").textContent = "Revisando la lectura...";
+  reconocimiento.stop();
+}
+
+// Compara las palabras en orden y permite pequeños fallos
+// del reconocimiento automático del micrófono.
+function calcularCoincidencia(esperado, reconocido) {
+  const palabrasA = esperado.split(" ").filter(Boolean);
+  const palabrasB = reconocido.split(" ").filter(Boolean);
+
+  if (!palabrasA.length || !palabrasB.length) return 0;
+
+  let matriz = Array(palabrasA.length + 1).fill(null)
+    .map(() => Array(palabrasB.length + 1).fill(0));
+
+  for (let i = 0; i <= palabrasA.length; i++) matriz[i][0] = i;
+  for (let j = 0; j <= palabrasB.length; j++) matriz[0][j] = j;
+
+  for (let i = 1; i <= palabrasA.length; i++) {
+    for (let j = 1; j <= palabrasB.length; j++) {
+      const costo = palabrasA[i - 1] === palabrasB[j - 1] ? 0 : 1;
+
+      matriz[i][j] = Math.min(
+        matriz[i - 1][j] + 1,
+        matriz[i][j - 1] + 1,
+        matriz[i - 1][j - 1] + costo
+      );
+    }
+  }
+
+  const distancia = matriz[palabrasA.length][palabrasB.length];
+  return Math.max(0, 1 - distancia / palabrasA.length);
+}
+
+function comprobarLectura() {
+  const textoOriginal = document.getElementById("textoLectura").value.trim();
+  const esperado = normalizarTexto(textoOriginal);
+  const reconocido = normalizarTexto(textoReconocido);
+
+  const estado = document.getElementById("estadoLectura");
+  const repetir = document.getElementById("repetirLectura");
+
+  if (!reconocido) {
+    estado.textContent = "No pudimos reconocer la lectura. Comprueba el micrófono y vuelve a intentarlo.";
+    repetir.style.display = "inline-block";
+    return;
+  }
+
+  const coincidencia = calcularCoincidencia(esperado, reconocido);
+  const porcentaje = Math.round(coincidencia * 100);
+
+  if (coincidencia >= 0.88) {
+    estado.textContent =
+      `🏆 ¡Excelente lectura, Jamall! Coincidencia: ${porcentaje}%. +10 puntos.`;
+
+    registrarResultado("Lectura", true, "Lectura en voz alta");
+    ganarPuntos();
+  } else if (coincidencia >= 0.65) {
+    estado.textContent =
+      `¡Vas muy bien! El micrófono reconoció aproximadamente ${porcentaje}% del texto. Revisa las palabras que faltaron y vuelve a leer.`;
+    hablar("Muy bien Jamall. Revisa las palabras que faltaron y vuelve a intentarlo.");
+  } else {
+    estado.textContent =
+      `El micrófono reconoció aproximadamente ${porcentaje}%. Revisa el texto y vuelve a comenzar.`;
+    hablar("Vamos Jamall, vuelve a comenzar desde el principio.");
+  }
+
+  repetir.style.display = "inline-block";
+}
+
+function reiniciarLectura() {
+  detenerReconocimiento();
+
+  textoReconocido = "";
+  detenerLectura = false;
+
+  document.getElementById("transcripcionLectura").textContent =
+    "Aquí aparecerá lo que Jamall vaya leyendo.";
+
+  document.getElementById("estadoLectura").textContent =
+    "Comienza nuevamente desde la primera palabra.";
+
+  document.getElementById("repetirLectura").style.display = "none";
+}
+
+function detenerReconocimiento() {
+  detenerLectura = false;
+
+  if (reconocimiento && grabando) {
+    reconocimiento.abort();
+  }
+
+  reconocimiento = null;
+  grabando = false;
+}
+// ======================================
+// BOTONES DE LAS MATERIAS
+// ======================================
+
+document.querySelectorAll(".subject").forEach(boton => {
+  boton.addEventListener("click", () => {
+    const materia = (
+      (boton.dataset.subject || "") + " " + boton.textContent
+    ).toLowerCase();
+
+    if (materia.includes("matem")) {
+      abrirMatematicas();
+    } else if (materia.includes("español") || materia.includes("espanol")) {
+      abrirEspanol();
+    } else if (materia.includes("inglés") || materia.includes("ingles") || materia.includes("english")) {
+      abrirIngles();
+    } else if (materia.includes("lectura") || materia.includes("reading")) {
+      abrirLectura();
+    } else {
+      hablar("Pronto tendremos más actividades.");
+    }
+  });
+});
+
+// ======================================
+// COMPROBAR MATEMÁTICAS
+// ======================================
+
+checkButton.addEventListener("click", () => {
+  if (!materiaActual.includes("Matemáticas")) return;
+  if (preguntaRespondida) return;
+
+  const respuesta = answerInput.value.trim();
+
+  if (respuesta === "") {
+    feedback.textContent = "Escribe tu respuesta primero.";
+    return;
+  }
+
+  if (Number(respuesta) === respuestaCorrecta) {
+    preguntaRespondida = true;
+    registrarResultado("Matemáticas", true, temaActual);
+    ganarPuntos();
+
+    checkButton.disabled = true;
+    nextButton.style.display = "inline-block";
+  } else {
+    registrarResultado("Matemáticas", false, temaActual);
+    respuestaIncorrecta();
+    answerInput.value = "";
+    answerInput.focus();
+  }
+});
+
+// ======================================
+// SIGUIENTE EJERCICIO
+// ======================================
+
+nextButton.addEventListener("click", () => {
+  if (materiaActual.includes("Español")) {
+    generarEjercicioEspanol();
+  } else if (materiaActual.includes("Matemáticas")) {
+    generarEjercicio();
+  } else if (materiaActual.includes("Inglés")) {
+    generarEjercicioIngles();
+  }
+});
+
+// ======================================
+// VOLVER A LAS MATERIAS
+// ======================================
+
+backButton.addEventListener("click", () => {
+  detenerReconocimiento();
+
+  gameArea.style.display = "none";
+  answerInput.style.display = "block";
+  checkButton.style.display = "inline-block";
+  checkButton.disabled = false;
+  nextButton.style.display = "none";
+});
+
+// ======================================
+// BOTÓN COMENZAR
+// ======================================
+
+document.getElementById("startButton").addEventListener("click", () => {
+  hablar("¡Hola Jamall! Bienvenido a tu academia del saber. ¡Vamos a aprender!");
+});
+// ======================================
+// CALENDARIO Y RELOJ AUTOMÁTICO
+// ======================================
+
+(function iniciarCalendario() {
+  const fechaTexto = document.getElementById("currentDate");
+  const horaTexto = document.getElementById("currentTime");
+  const dias = document.querySelectorAll(".calendar-day");
+
+  const horario = document.createElement("p");
+  horario.id = "estadoHorario";
+
+  const calendario = document.getElementById("calendarSection");
+  if (calendario) calendario.appendChild(horario);
+
+  function actualizarCalendario() {
+    const ahora = new Date();
+    const diaActual = ahora.getDay();
+    const hora = ahora.getHours();
+    const minuto = ahora.getMinutes();
+
+    if (fechaTexto) {
+      fechaTexto.textContent = ahora.toLocaleDateString("es-PA", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    if (horaTexto) {
+      horaTexto.textContent = "🕒 " + ahora.toLocaleTimeString("es-PA", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+    }
+
+    dias.forEach(dia => {
+      dia.classList.toggle("today", Number(dia.dataset.day) === diaActual);
+    });
+
+    if (!horario) return;
+
+    if (diaActual === 0 || diaActual === 6) {
+      horario.textContent = "🌴 Hoy es día de descanso. ¡Nos vemos el lunes!";
+    } else if (hora >= 13 && (hora < 14 || (hora === 14 && minuto < 30))) {
+      horario.textContent = diaActual === 5
+        ? "📚 Horario activo: ejercicios de Matemáticas, Español e Inglés."
+        : "📚 ¡Horario de estudio activo!";
+    } else if (diaActual === 5) {
+      horario.textContent = "📅 Viernes: ejercicios de 13:00 a 14:30.";
+    } else {
+      horario.textContent = "📅 Estudio de lunes a jueves: 13:00 a 14:30.";
+    }
+  }
+
+  actualizarCalendario();
+  setInterval(actualizarCalendario, 1000);
+})();
+
+// ======================================
+// RECORDATORIOS DE ESTUDIO
+// ======================================
+
+
+// ======================================
+// REGISTRO DE PROGRESO SEMANAL
+// ======================================
+
+let registroSemanal = {};
+
+try {
+  registroSemanal = JSON.parse(
+    localStorage.getItem("jamall_registro_semanal") || "{}"
+  );
+} catch (error) {
+  registroSemanal = {};
+}
+
+function guardarRegistro() {
+  localStorage.setItem(
+    "jamall_registro_semanal",
+    JSON.stringify(registroSemanal)
+  );
+}
+
+function obtenerSemanaActual() {
+  const fecha = new Date();
+  const lunes = new Date(fecha);
+
+  lunes.setDate(fecha.getDate() - ((fecha.getDay() + 6) % 7));
+  lunes.setHours(0, 0, 0, 0);
+
+  return lunes.getFullYear() + "-" +
+    String(lunes.getMonth() + 1).padStart(2, "0") + "-" +
+    String(lunes.getDate()).padStart(2, "0");
+}
+
+function crearRegistroVacio() {
+  return {
+    puntos: 0,
+    intentos: 0,
+    ejerciciosCompletados: 0,
+    correctos: 0,
+    incorrectos: 0,
+    materias: {}
+  };
+}
+
+function obtenerRegistroActual() {
+  const semana = obtenerSemanaActual();
+
+  if (!registroSemanal[semana]) {
+    registroSemanal[semana] = crearRegistroVacio();
+  }
+
+  const registro = registroSemanal[semana];
+
+  if (registro.intentos === undefined) registro.intentos = registro.ejercicios || 0;
+  if (registro.ejerciciosCompletados === undefined) registro.ejerciciosCompletados = registro.correctos || 0;
+  if (registro.correctos === undefined) registro.correctos = 0;
+  if (registro.incorrectos === undefined) registro.incorrectos = 0;
+  if (registro.puntos === undefined) registro.puntos = 0;
+  if (!registro.materias) registro.materias = {};
+
+  return registro;
+}
+
+// ======================================
+// SISTEMA DE RECOMPENSAS
+// ======================================
+
+let logrosJAMALL = {};
+
+try {
+  logrosJAMALL = JSON.parse(localStorage.getItem("jamall_logros") || "{}");
+} catch (error) {
+  logrosJAMALL = {};
+}
+
+if (typeof logrosJAMALL.totalCorrectos !== "number") {
+  logrosJAMALL.totalCorrectos = 0;
+}
+
+if (!logrosJAMALL.materias) logrosJAMALL.materias = {};
+if (!Array.isArray(logrosJAMALL.desbloqueados)) logrosJAMALL.desbloqueados = [];
+
+function guardarLogros() {
+  localStorage.setItem("jamall_logros", JSON.stringify(logrosJAMALL));
+}
+
+function desbloquearLogro(id, nombre, descripcion, icono) {
+  if (logrosJAMALL.desbloqueados.some(logro => logro.id === id)) return;
+
+  logrosJAMALL.desbloqueados.push({
+    id,
+    nombre,
+    descripcion,
+    icono,
+    fecha: new Date().toLocaleDateString("es-PA")
+  });
+
+  guardarLogros();
+  renderizarRecompensas();
+  hablar("¡Felicidades Jamall! Has desbloqueado una recompensa.");
+}
+
+function verificarLogros(materia) {
+  const total = logrosJAMALL.totalCorrectos;
+
+  if (total >= 1) desbloquearLogro("bronce", "Medalla de bronce", "Completaste tu primer ejercicio correctamente.", "🥉");
+  if (total >= 10) desbloquearLogro("plata", "Medalla de plata", "Alcanzaste 10 respuestas correctas.", "🥈");
+  if (total >= 25) desbloquearLogro("oro", "Medalla de oro", "Alcanzaste 25 respuestas correctas.", "🥇");
+  if (total >= 50) desbloquearLogro("especial", "Medalla especial", "Alcanzaste 50 respuestas correctas.", "💎");
+
+  const cantidadMateria = logrosJAMALL.materias[materia] || 0;
+
+  if (cantidadMateria >= 5) {
+    desbloquearLogro(
+      "materia_" + materia,
+      "Experto en " + materia,
+      "Conseguiste 5 respuestas correctas en esta materia.",
+      "⭐"
+    );
+  }
+
+  if (obtenerRegistroActual().ejerciciosCompletados >= 20) {
+    desbloquearLogro(
+      "trofeo_" + obtenerSemanaActual(),
+      "Trofeo semanal",
+      "Completaste 20 ejercicios correctamente esta semana.",
+      "🏆"
+    );
+  }
+}
+// ======================================
+// REGISTRAR RESULTADOS
+// ======================================
+
+function registrarResultado(materia, correcto, tema) {
+  const registro = obtenerRegistroActual();
+
+  registro.intentos++;
+
+  if (correcto) {
+    registro.correctos++;
+    registro.ejerciciosCompletados++;
+    registro.puntos += 10;
+
+    logrosJAMALL.totalCorrectos++;
+    logrosJAMALL.materias[materia] =
+      (logrosJAMALL.materias[materia] || 0) + 1;
+  } else {
+    registro.incorrectos++;
+  }
+
+  if (!registro.materias[materia]) {
+    registro.materias[materia] = {
+      intentos: 0,
+      correctos: 0,
+      incorrectos: 0,
+      puntos: 0,
+      temas: {}
+    };
+  }
+
+  const datos = registro.materias[materia];
+  datos.intentos++;
+
+  if (correcto) {
+    datos.correctos++;
+    datos.puntos += 10;
+  } else {
+    datos.incorrectos++;
+  }
+
+  if (!datos.temas[tema]) {
+    datos.temas[tema] = {
+      intentos: 0,
+      correctos: 0,
+      incorrectos: 0
+    };
+  }
+
+  const datosTema = datos.temas[tema];
+  datosTema.intentos++;
+
+  if (correcto) datosTema.correctos++;
+  else datosTema.incorrectos++;
+
+  guardarRegistro();
+  guardarLogros();
+
+  if (correcto) verificarLogros(materia);
+}
+
+// ======================================
+// RECOMPENSAS
+// ======================================
+
+function prepararRecompensas() {
+  const calendario = document.getElementById("calendarSection");
+  if (!calendario) return;
+
+  let boton = document.getElementById("verRecompensas");
+
+  if (!boton) {
+    boton = document.createElement("button");
+    boton.id = "verRecompensas";
+    boton.textContent = "🏆 Mis recompensas";
+    calendario.appendChild(boton);
+  }
+
+  let panel = document.getElementById("recompensasArea");
+
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "recompensasArea";
+    panel.style.display = "none";
+    panel.style.padding = "16px";
+    panel.style.background = "#fff";
+    panel.style.color = "#222";
+    panel.style.borderRadius = "15px";
+    calendario.appendChild(panel);
+  }
+
+  boton.addEventListener("click", () => {
+    const abierto = panel.style.display !== "none";
+
+    if (abierto) {
+      panel.style.display = "none";
+      boton.textContent = "🏆 Mis recompensas";
+    } else {
+      renderizarRecompensas();
+      panel.style.display = "block";
+      boton.textContent = "🏆 Ocultar recompensas";
+    }
+  });
+
+  renderizarRecompensas();
+}
+
+function renderizarRecompensas() {
+  const panel = document.getElementById("recompensasArea");
+  if (!panel) return;
+
+  const logros = logrosJAMALL.desbloqueados;
+
+  let contenido = `
+    <h2>🏆 Colección de recompensas de Jamall</h2>
+    <p>⭐ Respuestas correctas: <strong>${logrosJAMALL.totalCorrectos}</strong></p>
+    <p>🎖️ Recompensas desbloqueadas: <strong>${logros.length}</strong></p>
+    <hr>
+    <h3>🎖️ Mis logros desbloqueados</h3>
+  `;
+
+  if (logros.length === 0) {
+    contenido += "<p>¡Todavía no tienes recompensas! Completa ejercicios para conseguir tus primeras medallas.</p>";
+  } else {
+    contenido += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;">';
+
+    logros.forEach(logro => {
+      contenido += `
+        <div style="padding:12px;border:2px solid #f0c34e;border-radius:12px;text-align:center;background:#fffaf0;">
+          <div style="font-size:35px;">${logro.icono}</div>
+          <strong>${escaparHTML(logro.nombre)}</strong>
+          <p>${escaparHTML(logro.descripcion)}</p>
+          <small>Desbloqueado: ${escaparHTML(logro.fecha)}</small>
+        </div>
+      `;
+    });
+
+    contenido += "</div>";
+  }
+
+  panel.innerHTML = contenido;
+}
+
+// ======================================
+// INFORME SEMANAL PARA CRISTIAN
+// ======================================
+
+function escaparHTML(texto) {
+  return String(texto).replace(/[&<>"']/g, caracter => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[caracter]);
+}
+
+function prepararInforme() {
+  const calendario = document.getElementById("calendarSection");
+  if (!calendario) return;
+
+  let boton = document.getElementById("verInforme");
+
+  if (!boton) {
+    boton = document.createElement("button");
+    boton.id = "verInforme";
+    boton.textContent = "📊 Informe semanal para Cristian";
+    calendario.appendChild(boton);
+  }
+
+  let panel = document.getElementById("reportArea");
+
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "reportArea";
+    panel.style.display = "none";
+    panel.style.padding = "16px";
+    panel.style.background = "#fff";
+    panel.style.color = "#222";
+    panel.style.borderRadius = "15px";
+    calendario.appendChild(panel);
+  }
+
+  boton.addEventListener("click", () => {
+    const abierto = panel.style.display !== "none";
+
+    if (abierto) {
+      panel.style.display = "none";
+      boton.textContent = "📊 Informe semanal para Cristian";
+    } else {
+      renderizarInformeSemanal();
+      panel.style.display = "block";
+      boton.textContent = "📊 Ocultar informe";
+    }
+  });
+}
+
+function renderizarInformeSemanal() {
+  const panel = document.getElementById("reportArea");
+  const registro = obtenerRegistroActual();
+
+  const fecha = new Date();
+  const fechaBonita = fecha.toLocaleDateString("es-PA", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  let contenido = `
+    <h2>📊 Informe semanal de Jamall</h2>
+    <p><strong>Para:</strong> Cristian</p>
+    <p><strong>Fecha:</strong> ${fechaBonita}</p>
+    <hr>
+    <h3>🏆 Resumen de la semana</h3>
+    <p>⭐ Puntos obtenidos: <strong>${registro.puntos}</strong></p>
+    <p>📝 Intentos realizados: <strong>${registro.intentos}</strong></p>
+    <p>✅ Respuestas correctas: <strong>${registro.correctos}</strong></p>
+    <p>❌ Respuestas incorrectas: <strong>${registro.incorrectos}</strong></p>
+    <p>📚 Ejercicios completados: <strong>${registro.ejerciciosCompletados}</strong></p>
+    <hr>
+    <h3>📖 Resultados por materia</h3>
+  `;
+
+  const materias = Object.keys(registro.materias);
+
+  if (!materias.length) {
+    contenido += "<p>¡Todavía no hay resultados esta semana!</p>";
+  } else {
+    materias.forEach(materia => {
+      const datos = registro.materias[materia];
+
+      contenido += `
+        <h3>${escaparHTML(materia)}</h3>
+        <p>Intentos: ${datos.intentos}</p>
+        <p>Correctas: ${datos.correctos} | Incorrectas: ${datos.incorrectos}</p>
+        <p>Puntos: ${datos.puntos}</p>
+        <h4>Temas practicados:</h4>
+        <ul>
+      `;
+
+      Object.keys(datos.temas).forEach(tema => {
+        const resultado = datos.temas[tema];
+
+        contenido += `
+          <li>${escaparHTML(tema)}:
+          ${resultado.correctos} correctas,
+          ${resultado.incorrectos} incorrectas</li>
+        `;
+      });
+
+      contenido += "</ul>";
+    });
+
+    let refuerzo = [];
+
+    materias.forEach(materia => {
+      Object.keys(registro.materias[materia].temas).forEach(tema => {
+        const resultado = registro.materias[materia].temas[tema];
+
+        if (resultado.incorrectos > 0) {
+          refuerzo.push({
+            materia,
+            tema,
+            errores: resultado.incorrectos,
+            aciertos: resultado.correctos
+          });
+        }
+      });
+    });
+
+    refuerzo.sort((a, b) => b.errores - a.errores);
+
+    contenido += "<hr><h3>🎯 Temas para reforzar</h3>";
+
+    if (!refuerzo.length) {
+      contenido += "<p>🌟 ¡Excelente! No hay respuestas incorrectas registradas.</p>";
+    } else {
+      contenido += "<ul>";
+
+      refuerzo.forEach(item => {
+        contenido += `
+          <li><strong>${escaparHTML(item.materia)}</strong>:
+          ${escaparHTML(item.tema)}
+          (${item.errores} errores y ${item.aciertos} aciertos).</li>
+        `;
+      });
+
+      contenido += "</ul>";
+    }
+  }
+
+  contenido += "<hr><p>🌟 ¡Sigue aprendiendo, Jamall! Cada práctica cuenta.</p>";
+  panel.innerHTML = contenido;
+}
+
+// ======================================
+// INICIAR TODO
+// ======================================
+
+actualizarProgreso();
+prepararInforme();
+prepararRecompensas();
+guardarRegistro();
+guardarLogros();
+
+// ======================================
+// DISEÑO DE BOTONES ESPECIALES
+// ======================================
+
+const estiloBotones = document.createElement("style");
+
+estiloBotones.textContent = `
+.boton-jamall {
+  border: none !important;
+  border-radius: 18px !important;
+  padding: 15px 22px !important;
+  margin: 8px !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  box-shadow: 0 5px 12px #0002 !important;
+}
+
+#verInforme {
+  background: linear-gradient(135deg,#16a34a,#4ade80);
+  color: white;
+}
+
+#verRecompensas {
+  background: linear-gradient(135deg,#9333ea,#c084fc);
+  color: white;
+}
+
+.boton-jamall:hover {
+  transform: translateY(-2px);
+}
+`;
+
+document.head.appendChild(estiloBotones);
+
+document.querySelectorAll("#verInforme,#verRecompensas").forEach(boton => {
+  boton.classList.add("boton-jamall");
+});
+  </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
