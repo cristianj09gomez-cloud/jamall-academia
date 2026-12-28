@@ -243,10 +243,7 @@ body {
   color: #25845c;
 }
 
-.reading {
-  background: #f3defe;
-  color: #8645ad;
-}
+
 
 .achievements {
   background: white;
@@ -932,11 +929,7 @@ button {
           <small>Learn English!</small>
         </button>
 
-        <button class="subject reading" data-subject="Lectura">
-          <span>🎤</span>
-          <strong>Lectura en voz alta</strong>
-          <small>¡Lee y demuestra lo que sabes!</small>
-        </button>
+
       </div>
     </section>
 
@@ -1023,25 +1016,6 @@ button {
 
 let datosJAMALL = {};
 
-const parametrosJAMALL = new URLSearchParams(window.location.search);
-
-if (parametrosJAMALL.get("reiniciarPuntos") === "1") {
-  try {
-    const datosReinicio = JSON.parse(
-      localStorage.getItem("jamall_progreso") || "{}"
-    );
-
-    datosReinicio.puntos = 0;
-    datosReinicio.nivel = 1;
-
-    localStorage.setItem(
-      "jamall_progreso",
-      JSON.stringify(datosReinicio)
-    );
-  } catch (error) {
-    console.log("No se pudieron reiniciar los puntos");
-  }
-}
 try {
   datosJAMALL = JSON.parse(localStorage.getItem("jamall_progreso") || "{}");
 } catch (error) {
@@ -1055,10 +1029,6 @@ let respuestaCorrecta = 0;
 let materiaActual = "";
 let temaActual = "";
 
-let reconocimiento = null;
-let grabando = false;
-let detenerLectura = false;
-let textoReconocido = "";
 let preguntaRespondida = false;
 
 function guardarProgresoJAMALL() {
@@ -1082,22 +1052,13 @@ const gameTitle = document.getElementById("gameTitle");
 const backButton = document.getElementById("backButton");
 
 function hablar(mensaje, idioma = "es-ES") {
-  if (!("speechSynthesis" in window)) return;
-
-  window.speechSynthesis.cancel();
-
-  const voz = new SpeechSynthesisUtterance(mensaje);
-  voz.lang = idioma;
-  voz.rate = 0.9;
-  voz.volume = 1;
-
-  voz.onerror = evento => {
-    console.log("Error de reproducción:", evento.error);
-  };
-
-  setTimeout(() => {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const voz = new SpeechSynthesisUtterance(mensaje);
+    voz.lang = idioma;
+    voz.rate = 0.9;
     window.speechSynthesis.speak(voz);
-  }, 300);
+  }
 }
 
 function actualizarProgreso() {
@@ -1136,8 +1097,6 @@ function mezclar(lista) {
 }
 
 function prepararPantalla(titulo) {
-  detenerReconocimiento();
-
   materiaActual = titulo;
   temaActual = "";
   preguntaRespondida = false;
@@ -1148,7 +1107,7 @@ function prepararPantalla(titulo) {
   nextButton.style.display = "none";
   answerInput.value = "";
 
-  ["opcionesEspanol", "opcionesIngles", "lecturaPanel"].forEach(id => {
+  ["opcionesEspanol", "opcionesIngles"].forEach(id => {
     const elemento = document.getElementById(id);
     if (elemento) elemento.remove();
   });
@@ -1489,385 +1448,6 @@ function generarEjercicioIngles() {
     contenedor.appendChild(boton);
   });
 }
-  // ======================================
-// LECTURA EN VOZ ALTA - JAMALL
-// ======================================
-
-const lecturasJAMALL = [
-  // CUENTOS - NIVEL 1
-  {id:"c1",tipo:"Cuento",nivel:1,texto:"El perro aventurero. Toby era un perro curioso que vivía en una casa cerca del bosque. Cada mañana salía al jardín para observar los pájaros. Un día encontró una pequeña caja debajo de un árbol. Llamó a su dueño y juntos descubrieron que dentro había fotografías antiguas de la familia."},
-  {id:"c2",tipo:"Cuento",nivel:1,texto:"La semilla mágica. Ana encontró una semilla en el patio de su escuela. La sembró con mucho cuidado y todos los días la regó. Después de varias semanas nació una hermosa planta. Ana aprendió que la paciencia y el cuidado ayudan a conseguir grandes cosas."},
-
-  // CUENTOS - NIVEL 2
-  {id:"c3",tipo:"Cuento",nivel:2,texto:"El secreto del faro. Durante las vacaciones, Mateo visitó un pueblo junto al mar. Allí conoció a un pescador que cuidaba un faro muy antiguo. El hombre le explicó que aquella luz ayudaba a los barcos a encontrar el camino durante las noches oscuras. Mateo comprendió la importancia de ayudar a los demás."},
-  {id:"c4",tipo:"Cuento",nivel:2,texto:"La biblioteca misteriosa. Sofía descubrió una puerta pequeña detrás de una estantería. Al abrirla encontró una habitación llena de libros. Cada libro contaba una aventura diferente. Pasó toda la tarde leyendo y descubrió que la imaginación podía llevarla a lugares maravillosos."},
-
-  // CUENTOS - NIVEL 3
-  {id:"c5",tipo:"Cuento",nivel:3,texto:"El equipo ganador. Un grupo de estudiantes decidió organizar un equipo para participar en una competencia escolar. Al principio tenían dificultades para ponerse de acuerdo, pero aprendieron a escuchar las ideas de todos. Practicaron durante varias semanas y finalmente consiguieron su objetivo. Descubrieron que trabajar unidos era más importante que ganar."},
-  {id:"c6",tipo:"Cuento",nivel:3,texto:"El viaje de las tortugas. Cada año, varias tortugas recorrían una larga distancia para llegar a una playa tranquila. Los habitantes del lugar organizaron una campaña para proteger sus nidos. Limpiaron la arena y colocaron señales para evitar molestias. Gracias al esfuerzo de todos, las tortugas encontraron un lugar seguro."},
-
-  // FRASES
-  {id:"f1",tipo:"Frase",nivel:1,texto:"Cada día es una nueva oportunidad para aprender algo interesante."},
-  {id:"f2",tipo:"Frase",nivel:1,texto:"La amistad se demuestra con respeto, cariño y buenos momentos."},
-  {id:"f3",tipo:"Frase",nivel:2,texto:"La perseverancia nos ayuda a superar los desafíos y alcanzar nuestras metas."},
-  {id:"f4",tipo:"Frase",nivel:2,texto:"Cuidar la naturaleza es una responsabilidad que compartimos todos."},
-  {id:"f5",tipo:"Frase",nivel:3,texto:"El conocimiento crece cuando tenemos curiosidad y buscamos nuevas respuestas."},
-  {id:"f6",tipo:"Frase",nivel:3,texto:"Las grandes metas se alcanzan con esfuerzo, responsabilidad y constancia."},
-
-  // PÁRRAFOS
-  {id:"p1",tipo:"Párrafo",nivel:1,texto:"Los animales necesitan agua, alimento y un lugar seguro para vivir. Algunos viven en los bosques, otros en el mar y muchos cerca de las personas. Debemos respetarlos y cuidar sus hogares."},
-  {id:"p2",tipo:"Párrafo",nivel:1,texto:"La escuela es un lugar para aprender y compartir. Allí conocemos nuevos amigos, descubrimos diferentes temas y desarrollamos nuestras habilidades. Cada clase nos permite aprender algo nuevo."},
-  {id:"p3",tipo:"Párrafo",nivel:2,texto:"El agua es indispensable para la vida. Las personas, los animales y las plantas necesitan agua para mantenerse saludables. Por eso debemos cerrar las llaves cuando no las usamos y evitar contaminar los ríos y las fuentes naturales."},
-  {id:"p4",tipo:"Párrafo",nivel:2,texto:"Los planetas forman parte del sistema solar. La Tierra es el lugar donde vivimos y gira alrededor del Sol. Durante el día recibimos su luz y su calor, elementos importantes para la vida en nuestro planeta."},
-  {id:"p5",tipo:"Párrafo",nivel:3,texto:"La tecnología ha cambiado muchas actividades de nuestra vida cotidiana. Gracias a ella podemos comunicarnos, investigar y aprender desde diferentes lugares. Sin embargo, es importante utilizar los dispositivos con responsabilidad, proteger nuestra información y dedicar tiempo a otras actividades."},
-  {id:"p6",tipo:"Párrafo",nivel:3,texto:"Los ecosistemas están formados por seres vivos y elementos naturales que se relacionan entre sí. Cuando uno de esos elementos cambia, los demás también pueden verse afectados. Proteger los bosques, los océanos y los animales ayuda a conservar el equilibrio de la naturaleza."}
-];
-
-let lecturaActual = null;
-let tipoLecturaActual = "Cuento";
-let lecturaEvaluada = false;
-let lecturasUsadas = {};
-
-try {
-  lecturasUsadas = JSON.parse(localStorage.getItem("jamall_lecturas_usadas") || "{}");
-} catch (error) {
-  lecturasUsadas = {};
-}
-
-function abrirLectura() {
-  prepararPantalla("📖 Lectura en voz alta");
-  answerInput.style.display = "none";
-  checkButton.style.display = "none";
-
-  questionText.textContent = "Escoge qué quieres leer hoy.";
-
-  const panel = document.createElement("div");
-  panel.id = "lecturaPanel";
-  panel.style.padding = "12px";
-  panel.style.background = "#fff";
-  panel.style.borderRadius = "15px";
-
-  panel.innerHTML = `
-    <h3>📚 Elige tu lectura</h3>
-    <div id="tiposLectura" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">
-      <button data-tipo="Cuento">📖 Cuento</button>
-      <button data-tipo="Frase">💬 Frase</button>
-      <button data-tipo="Párrafo">📝 Párrafo</button>
-    </div>
-    <div id="textoLectura" style="padding:15px;background:#f1f5ff;border-radius:12px;line-height:1.7;margin:12px 0;">
-      Selecciona un tipo de lectura para comenzar.
-    </div>
-    <button id="nuevaLectura">🔄 Otra lectura</button>
-    <button id="comenzarLectura">🎤 Comenzar a leer</button>
-    <button id="detenerLectura">⏹ Terminé de leer</button>
-    <p id="estadoLectura" style="margin:12px 0;">¡Vamos a practicar!</p>
-    <p><strong>Reconocimiento de voz:</strong></p>
-    <p id="transcripcionLectura" style="padding:10px;background:#f1f1f1;border-radius:10px;">
-      Aquí aparecerá lo que Jamall vaya leyendo.
-    </p>
-    <button id="repetirLectura" style="display:none;">🔁 Repetir lectura</button>
-  `;
-
-  questionText.after(panel);
-
-  panel.querySelectorAll("[data-tipo]").forEach(boton => {
-    boton.style.padding = "10px";
-    boton.style.borderRadius = "10px";
-    boton.addEventListener("click", () => {
-      tipoLecturaActual = boton.dataset.tipo;
-      generarLectura();
-    });
-  });
-
-  document.getElementById("nuevaLectura").addEventListener("click", generarLectura);
-  document.getElementById("comenzarLectura").addEventListener("click", iniciarLectura);
-  document.getElementById("detenerLectura").addEventListener("click", finalizarLectura);
-  document.getElementById("repetirLectura").addEventListener("click", reiniciarLectura);
-
-  hablar("Vamos a practicar lectura, Jamall. Escoge tu lectura.");
-}
-
-function generarLectura() {
-  detenerReconocimiento();
-
-  const dificultad = Math.min(3, Math.floor((nivel - 1) / 2) + 1);
-  const candidatos = lecturasJAMALL.filter(
-    lectura => lectura.tipo === tipoLecturaActual && lectura.nivel === dificultad
-  );
-
-  const clave = tipoLecturaActual + "_" + dificultad;
-
-  if (!lecturasUsadas[clave]) {
-    lecturasUsadas[clave] = [];
-  }
-
-  let disponibles = candidatos.filter(
-    lectura => !lecturasUsadas[clave].includes(lectura.id)
-  );
-
-  if (disponibles.length === 0) {
-    lecturasUsadas[clave] = [];
-    disponibles = candidatos;
-  }
-
-  lecturaActual = disponibles[numero(0, disponibles.length - 1)];
-  lecturasUsadas[clave].push(lecturaActual.id);
-
-  localStorage.setItem("jamall_lecturas_usadas", JSON.stringify(lecturasUsadas));
-
-  document.getElementById("textoLectura").textContent = lecturaActual.texto;
-  document.getElementById("estadoLectura").textContent =
-    "Lee con calma y atención. Cuando termines, toca el botón correspondiente.";
-
-  document.getElementById("transcripcionLectura").textContent =
-    "Aquí aparecerá lo que Jamall vaya leyendo.";
-
-  document.getElementById("repetirLectura").style.display = "none";
-  document.getElementById("comenzarLectura").disabled = false;
-  lecturaEvaluada = false;
-  textoReconocido = "";
-
-  hablar("Aquí tienes una nueva lectura, Jamall.");
-}
-
-function normalizarTexto(texto) {
-  return texto.toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\w\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function iniciarLectura() {
-  if (!lecturaActual || lecturaEvaluada) {
-    document.getElementById("estadoLectura").textContent =
-      "Primero selecciona una lectura nueva.";
-    return;
-  }
-
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-    document.getElementById("estadoLectura").textContent =
-      "Este navegador no admite reconocimiento de voz. Prueba con Google Chrome.";
-    return;
-  }
-
-  if (grabando) return;
-
-  textoReconocido = "";
-  detenerLectura = false;
-
-  document.getElementById("transcripcionLectura").textContent = "Escuchando...";
-  document.getElementById("estadoLectura").textContent =
-    "🎤 ¡Adelante, Jamall! Lee en voz alta.";
-
-  reconocimiento = new SpeechRecognition();
-  reconocimiento.lang = "es-ES";
-  reconocimiento.continuous = true;
-  reconocimiento.interimResults = false;
-
-  reconocimiento.onstart = () => {
-    grabando = true;
-  };
-
-reconocimiento.onresult = evento => {
-  let provisional = "";
-  let finales = "";
-
-  for (let i = 0; i < evento.results.length; i++) {
-    const frase = evento.results[i][0].transcript.trim();
-
-    if (evento.results[i].isFinal) {
-      finales += " " + frase;
-    } else {
-      provisional += " " + frase;
-    }
-  }
-
-  textoReconocido = finales.trim();
-
-  document.getElementById("transcripcionLectura").textContent =
-    (textoReconocido + " " + provisional).trim();
-};
-
-  reconocimiento.onerror = evento => {
-    grabando = false;
-
-    if (evento.error === "not-allowed" || evento.error === "service-not-allowed") {
-      document.getElementById("estadoLectura").textContent =
-        "No hay permiso para usar el micrófono. Revisa los permisos del navegador.";
-    } else if (evento.error === "no-speech") {
-      document.getElementById("estadoLectura").textContent =
-        "No se detectó voz. Comprueba el micrófono y vuelve a intentarlo.";
-    } else {
-      document.getElementById("estadoLectura").textContent =
-        "Hubo un problema con el micrófono. Inténtalo de nuevo.";
-    }
-  };
-
-  reconocimiento.onend = () => {
-    grabando = false;
-
-    if (detenerLectura && !lecturaEvaluada) {
-      comprobarLectura();
-    }
-  };
-
-  try {
-    reconocimiento.start();
-  } catch (error) {
-    grabando = false;
-    document.getElementById("estadoLectura").textContent =
-      "No se pudo iniciar el micrófono. Inténtalo de nuevo.";
-  }
-}
-
-function finalizarLectura() {
-  if (!grabando || !reconocimiento) {
-    document.getElementById("estadoLectura").textContent =
-      "Primero debes comenzar a leer.";
-    return;
-  }
-
-  detenerLectura = true;
-  document.getElementById("estadoLectura").textContent =
-    "Revisando la lectura...";
-
-  reconocimiento.stop();
-}
-
-    function calcularCoincidencia(esperado, reconocido) {
-  const palabrasA = esperado.split(" ").filter(Boolean);
-  const palabrasB = reconocido.split(" ").filter(Boolean);
-
-  if (!palabrasA.length || !palabrasB.length) return 0;
-
-  const matriz = Array(palabrasA.length + 1).fill(null)
-    .map(() => Array(palabrasB.length + 1).fill(0));
-
-  for (let i = 0; i <= palabrasA.length; i++) matriz[i][0] = i;
-  for (let j = 0; j <= palabrasB.length; j++) matriz[0][j] = j;
-
-  for (let i = 1; i <= palabrasA.length; i++) {
-    for (let j = 1; j <= palabrasB.length; j++) {
-      const costo = palabrasA[i - 1] === palabrasB[j - 1] ? 0 : 1;
-
-      matriz[i][j] = Math.min(
-        matriz[i - 1][j] + 1,
-        matriz[i][j - 1] + 1,
-        matriz[i - 1][j - 1] + costo
-      );
-    }
-  }
-
-  const distancia = matriz[palabrasA.length][palabrasB.length];
-  return Math.max(0, 1 - distancia / palabrasA.length);
-}
-
-function comprobarLectura() {
-  if (lecturaEvaluada) return;
-
-  lecturaEvaluada = true;
-
-  const esperado = normalizarTexto(lecturaActual.texto);
-  const reconocido = normalizarTexto(textoReconocido);
-  const estado = document.getElementById("estadoLectura");
-  const repetir = document.getElementById("repetirLectura");
-
-  if (!reconocido) {
-    estado.textContent =
-      "No pudimos reconocer la lectura. Comprueba el micrófono y vuelve a intentarlo.";
-    lecturaEvaluada = false;
-    repetir.style.display = "inline-block";
-    return;
-  }
-
-  const porcentaje = Math.round(
-    calcularCoincidencia(esperado, reconocido) * 100
-  );
-
-  if (porcentaje >= 90) {
-    registrarResultado("Lectura", true, tipoLecturaActual);
-    puntos += 10;
-    actualizarProgreso();
-
-    estado.textContent =
-      `🏆 ¡Excelente, Jamall! Coincidencia: ${porcentaje}%. ¡Ganaste 10 puntos!`;
-
-    hablar("Muy bien Jamall enséñale a Cristian que tú puedes.");
-  } else if (porcentaje >= 80) {
-    registrarResultado("Lectura", true, tipoLecturaActual);
-
-    const registro = obtenerRegistroActual();
-    registro.puntos -= 5;
-
-    if (registro.materias.Lectura) {
-      registro.materias.Lectura.puntos -= 5;
-    }
-
-    guardarRegistro();
-
-    puntos += 5;
-    actualizarProgreso();
-
-    estado.textContent =
-      `⭐ ¡Muy bien! Coincidencia: ${porcentaje}%. Ganaste 5 puntos.`;
-
-    hablar("Muy bien Jamall. Sigue practicando.");
-  } else if (porcentaje >= 50) {
-    registrarResultado("Lectura", false, tipoLecturaActual);
-
-    estado.textContent =
-      `📖 Coincidencia: ${porcentaje}%. Vas avanzando, pero debes practicar un poco más.`;
-
-    hablar("Vas avanzando Jamall. Sigue practicando.");
-  } else {
-    registrarResultado("Lectura", false, tipoLecturaActual);
-
-    estado.textContent =
-      `Coincidencia: ${porcentaje}%. Vamos a intentarlo otra vez desde el principio.`;
-
-    hablar("Vamos Jamall. Puedes volver a intentarlo.");
-  }
-
-  estado.textContent +=
-    " Este porcentaje indica coincidencia del texto reconocido, no mide por sí solo la pronunciación ni la comprensión.";
-
-  repetir.style.display = "inline-block";
-  document.getElementById("comenzarLectura").disabled = true;
-}
-
-function reiniciarLectura() {
-  detenerReconocimiento();
-  textoReconocido = "";
-  lecturaEvaluada = false;
-
-  document.getElementById("transcripcionLectura").textContent =
-    "Aquí aparecerá lo que Jamall vaya leyendo.";
-
-  document.getElementById("estadoLectura").textContent =
-    "Puedes comenzar nuevamente.";
-
-  document.getElementById("repetirLectura").style.display = "none";
-  document.getElementById("comenzarLectura").disabled = false;
-}
-
-function detenerReconocimiento() {
-  detenerLectura = false;
-
-  if (reconocimiento) {
-    try {
-      reconocimiento.abort();
-    } catch (error) {}
-  }
-
-  reconocimiento = null;
-  grabando = false;
-}
-    
 // ======================================
 // BOTONES DE LAS MATERIAS
 // ======================================
@@ -1884,8 +1464,6 @@ document.querySelectorAll(".subject").forEach(boton => {
       abrirEspanol();
     } else if (materia.includes("inglés") || materia.includes("ingles") || materia.includes("english")) {
       abrirIngles();
-    } else if (materia.includes("lectura") || materia.includes("reading")) {
-      abrirLectura();
     } else {
       hablar("Pronto tendremos más actividades.");
     }
@@ -1941,8 +1519,6 @@ nextButton.addEventListener("click", () => {
 // ======================================
 
 backButton.addEventListener("click", () => {
-  detenerReconocimiento();
-
   gameArea.style.display = "none";
   answerInput.style.display = "block";
   checkButton.style.display = "inline-block";
