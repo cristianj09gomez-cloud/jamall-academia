@@ -1675,16 +1675,19 @@ function iniciarLectura() {
 
 reconocimiento.onresult = evento => {
   let provisional = "";
+  let finales = "";
 
-  for (let i = evento.resultIndex; i < evento.results.length; i++) {
+  for (let i = 0; i < evento.results.length; i++) {
     const frase = evento.results[i][0].transcript.trim();
 
     if (evento.results[i].isFinal) {
-      textoReconocido += " " + frase;
+      finales += " " + frase;
     } else {
       provisional += " " + frase;
     }
   }
+
+  textoReconocido = finales.trim();
 
   document.getElementById("transcripcionLectura").textContent =
     (textoReconocido + " " + provisional).trim();
