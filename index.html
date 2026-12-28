@@ -1082,13 +1082,22 @@ const gameTitle = document.getElementById("gameTitle");
 const backButton = document.getElementById("backButton");
 
 function hablar(mensaje, idioma = "es-ES") {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-    const voz = new SpeechSynthesisUtterance(mensaje);
-    voz.lang = idioma;
-    voz.rate = 0.9;
+  if (!("speechSynthesis" in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const voz = new SpeechSynthesisUtterance(mensaje);
+  voz.lang = idioma;
+  voz.rate = 0.9;
+  voz.volume = 1;
+
+  voz.onerror = evento => {
+    console.log("Error de reproducción:", evento.error);
+  };
+
+  setTimeout(() => {
     window.speechSynthesis.speak(voz);
-  }
+  }, 300);
 }
 
 function actualizarProgreso() {
@@ -1664,22 +1673,22 @@ function iniciarLectura() {
     grabando = true;
   };
 
-  reconocimiento.onresult = evento => {
-    let provisional = "";
+reconocimiento.onresult = evento => {
+  let provisional = "";
 
-    for (let i = evento.resultIndex; i < evento.results.length; i++) {
-      const frase = evento.results[i][0].transcript;
+  for (let i = evento.resultIndex; i < evento.results.length; i++) {
+    const frase = evento.results[i][0].transcript.trim();
 
-      if (evento.results[i].isFinal) {
-        textoReconocido += " " + frase;
-      } else {
-        provisional += frase;
-      }
+    if (evento.results[i].isFinal) {
+      textoReconocido += " " + frase;
+    } else {
+      provisional += " " + frase;
     }
+  }
 
-    document.getElementById("transcripcionLectura").textContent =
-      (textoReconocido + " " + provisional).trim();
-  };
+  document.getElementById("transcripcionLectura").textContent =
+    (textoReconocido + " " + provisional).trim();
+};
 
   reconocimiento.onerror = evento => {
     grabando = false;
