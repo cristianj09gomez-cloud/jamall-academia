@@ -1667,7 +1667,7 @@ function iniciarLectura() {
   reconocimiento = new SpeechRecognition();
   reconocimiento.lang = "es-ES";
   reconocimiento.continuous = true;
-  reconocimiento.interimResults = true;
+  reconocimiento.interimResults = false;
 
   reconocimiento.onstart = () => {
     grabando = true;
