@@ -1023,6 +1023,25 @@ button {
 
 let datosJAMALL = {};
 
+const parametrosJAMALL = new URLSearchParams(window.location.search);
+
+if (parametrosJAMALL.get("reiniciarPuntos") === "1") {
+  try {
+    const datosReinicio = JSON.parse(
+      localStorage.getItem("jamall_progreso") || "{}"
+    );
+
+    datosReinicio.puntos = 0;
+    datosReinicio.nivel = 1;
+
+    localStorage.setItem(
+      "jamall_progreso",
+      JSON.stringify(datosReinicio)
+    );
+  } catch (error) {
+    console.log("No se pudieron reiniciar los puntos");
+  }
+}
 try {
   datosJAMALL = JSON.parse(localStorage.getItem("jamall_progreso") || "{}");
 } catch (error) {
